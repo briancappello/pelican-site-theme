@@ -6,6 +6,22 @@ You can see a live example of this theme in use at [www.Quantisan.com](https://w
 
 - [Webicons](https://github.com/adamfairhead/webicons)
 
+## Development
+
+### Install deps
+
+```shell
+npm install
+uv sync
+```
+
+### Usage
+
+```shell
+# livereload
+
+```
+
 ## LICENSE
 
 Released under MIT License, full details in `LICENSE` file.

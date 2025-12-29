@@ -1,0 +1,10 @@
+[project]
+name = "static-site-theme"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "invoke>=2.2.1",
+    "pelican>=4.11.0.post0",
+]

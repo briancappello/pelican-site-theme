@@ -1,139 +1,155 @@
 <!DOCTYPE html>
 <html lang="{{ DEFAULT_LANG }}">
-<head>
+  <head>
     <link rel="stylesheet" type="text/css" href="{{ SITEURL }}/theme/css/style.css">
     <link rel="stylesheet" type="text/css" href="{{ SITEURL }}/theme/css/pygments.css">
     <link rel="stylesheet" type="text/css" href="{{ SITEURL }}/theme/css/webicons.css">
     <link href='//fonts.googleapis.com/css?family=Open+Sans:800,400,300|Inconsolata' rel='stylesheet' type='text/css'>
-	<link href="{{ FEED_DOMAIN }}/{{ FEED }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} ATOM Feed" />
-	{% if FEED_RSS %}
-	<link href="{{ FEED_DOMAIN }}/{{ FEED_RSS }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} RSS Feed" />
-	{% endif %}
+    <link href="{{ FEED_DOMAIN }}/{{ FEED }}" type="application/atom+xml" rel="alternate"
+          title="{{ SITENAME }} ATOM Feed"/>
+    {% if FEED_RSS %}
+      <link href="{{ FEED_DOMAIN }}/{{ FEED_RSS }}" type="application/atom+xml" rel="alternate"
+            title="{{ SITENAME }} RSS Feed"/>
+    {% endif %}
 
-	{% if article and article.latex %}
-	{{ article.latex }}
-	{% endif %}
+    {% if article and article.latex %}
+      {{ article.latex }}
+    {% endif %}
 
     {% if GOOGLE_PLUS_PROFILE %}
-    <link rel="author" href="https://plus.google.com/{{ GOOGLE_PLUS_PROFILE }}"/>
+      <link rel="author" href="https://plus.google.com/{{ GOOGLE_PLUS_PROFILE }}"/>
     {% endif %}
 
     {% block head %}
-    <title>{% block title %}{{ SITENAME }}{% endblock title %}</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="{{ AUTHOR }}">
+      <title>{% block title %}{{ SITENAME }}{% endblock title %}</title>
+      <meta charset="utf-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="author" content="{{ AUTHOR }}">
 
-    {% if article %}
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:creator" content="{{ TWITTER_HANDLE }}">
-    <meta name="twitter:title" content="{{ article.title }}">
-    <meta name="twitter:description" content="{{ article.content[:197]|striptags }}...">
-    {% endif %}
+      {% if article %}
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:creator" content="{{ TWITTER_HANDLE }}">
+        <meta name="twitter:title" content="{{ article.title }}">
+        <meta name="twitter:description" content="{{ article.content[:197]|striptags }}...">
+      {% endif %}
     {% endblock head %}
-</head>
+  </head>
 
-<body>
+  <body>
+    {# mobile menu #}
     <section id="navbar">
-        <div class="user_meta">
-            <h1 id="user"><a href="{{ SITEURL }}" class="">{{ AUTHOR }}</a></h1>
-            <h2>{{ TAGLINE }}</h2>
-            {% if AUTHOR_BIO %}
-                <p class="bio">{{ AUTHOR_BIO }}</p>
-            {% endif %}
-        </div>
-        <div>
-            {% if DISPLAY_PAGES_ON_MENU %}
-                {% for p in pages %}
-                    <a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>&nbsp;&nbsp;
-                {% endfor %}
-                <a href="/articles.html">Articles</a>
-            {% endif %}
-        </div>
-        <div class="nav-icons">
-            {% if EMAIL %}
-            <a class="webicon mail small" href="mailto:{{ EMAIL }}">Contact</a>
-            {% endif %}
-            {% if TWITTER_LINK %}
-            <a class="webicon twitter small" href="{{ TWITTER_LINK }}" target="_blank">Twitter</a>
-            {% endif %}
-            {% if GITHUB_LINK %}
-            <a class="webicon github small" href="{{ GITHUB_LINK }}" target="_blank">Github</a>
-            {% endif %}
-            {% if LINKEDIN_LINK %}
-            <a class="webicon linkedin small" href="{{ LINKEDIN_LINK }}" target="_blank">Linkedin</a>
-            {% endif %}
-            {% if INSTAGRAM_LINK %}
-            <a class="webicon instagram small" href="{{ INSTAGRAM_LINK }}" target="_blank">Instagram</a>
-            {% endif %}
-            {% if SPOTIFY_LINK %}
-            <a class="webicon spotify small" href="{{ SPOTIFY_LINK }}" target="_blank">Spotify</a>
-            {% endif %}
-            {% if SOUNDCLOUD_LINK %}
-            <a class="webicon soundcloud small" href="{{ SOUNDCLOUD_LINK }}" target="_blank">Soundcloud</a>
-            {% endif %}
-            {% if RSS_LINK %}
-            <a class="webicon rss small" href="{{ RSS_LINK }}">RSS</a>
-            {% endif %}
-        </div>
-     </section>
-
-     <section id="sidebar">
-        {% if USER_PROFILE_PIC_URL %}
-        <img src="{{ USER_PROFILE_PIC_URL }}" id="profile_pic" alt="profile_pic">
+      <div class="user_meta">
+        <h1 id="user"><a href="{{ SITEURL }}" class="">{{ AUTHOR }}</a></h1>
+        <h2 class="tagline">{{ TAGLINE }}</h2>
+        {% if AUTHOR_BIO %}
+          <p class="bio">{{ AUTHOR_BIO }}</p>
         {% endif %}
+      </div>
 
-        <div class="user_meta">
-            <h1 id="user"><a href="{{ SITEURL }}" class="">{{ AUTHOR }}</a></h1>
-            <h2>{{ TAGLINE }}</h2>
-            {% if AUTHOR_BIO %}
-                <p class="bio">{{ AUTHOR_BIO }}</p>
-            {% endif %}
+      <div class="menu">
+        {% if DISPLAY_PAGES_ON_MENU %}
+          {% for p in top_level_pages(pages) %}
+            <div class="link">
+              <a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>&nbsp;&nbsp;
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+      <div class="nav-icons">
+        {% if EMAIL %}
+          <a class="webicon mail small" href="mailto:{{ EMAIL }}">Contact</a>
+        {% endif %}
+        {% if TWITTER_LINK %}
+          <a class="webicon twitter small" href="{{ TWITTER_LINK }}" target="_blank">Twitter</a>
+        {% endif %}
+        {% if GITHUB_LINK %}
+          <a class="webicon github small" href="{{ GITHUB_LINK }}" target="_blank">Github</a>
+        {% endif %}
+        {% if LINKEDIN_LINK %}
+          <a class="webicon linkedin small" href="{{ LINKEDIN_LINK }}" target="_blank">Linkedin</a>
+        {% endif %}
+        {% if INSTAGRAM_LINK %}
+          <a class="webicon instagram small" href="{{ INSTAGRAM_LINK }}" target="_blank">Instagram</a>
+        {% endif %}
+        {% if SPOTIFY_LINK %}
+          <a class="webicon spotify small" href="{{ SPOTIFY_LINK }}" target="_blank">Spotify</a>
+        {% endif %}
+        {% if SOUNDCLOUD_LINK %}
+          <a class="webicon soundcloud small" href="{{ SOUNDCLOUD_LINK }}" target="_blank">Soundcloud</a>
+        {% endif %}
+        {% if RSS_LINK %}
+          <a class="webicon rss small" href="{{ RSS_LINK }}">RSS</a>
+        {% endif %}
+      </div>
+    </section>
+
+    {# desktop/tablet menu #}
+    <section id="sidebar">
+      {% if USER_PROFILE_PIC_URL %}
+        <img src="{{ USER_PROFILE_PIC_URL }}" id="profile_pic" alt="profile_pic">
+      {% endif %}
+
+      <div class="user_meta">
+        <h1 id="user"><a href="{{ SITEURL }}" class="">{{ AUTHOR }}</a></h1>
+        <h2 class="tagline">{{ TAGLINE }}</h2>
+        {% if AUTHOR_BIO %}
+          <p class="bio">{{ AUTHOR_BIO }}</p>
+        {% endif %}
+      </div>
+
+      <div class="menu">
+        {% if DISPLAY_PAGES_ON_MENU %}
+          {% for p in top_level_pages(pages) %}
+            <div class="link">
+              <a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>&nbsp;&nbsp;
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <footer>
+        <div class="links">
+          {% for text, link in LINKS %}
+            <div class="link">
+              <a class="" href="{{ link }}">{{ text }}</a>
+            </div>
+          {% endfor %}
         </div>
 
-        <footer>
-            <div>
-                {% if DISPLAY_PAGES_ON_MENU %}
-                    {% for p in pages %}
-                        <a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>&nbsp;&nbsp;
-                    {% endfor %}
-                {% endif %}
-                <a href="/articles.html">Articles</a>
-            </div>
-            <div>
-                {% if EMAIL %}
-                <a class="webicon mail" href="mailto:{{ EMAIL }}">Contact</a>
-                {% endif %}
-                {% if TWITTER_LINK %}
-                <a class="webicon twitter" href="{{ TWITTER_LINK }}" target="_blank">Twitter</a>
-                {% endif %}
-                {% if GITHUB_LINK %}
-                <a class="webicon github" href="{{ GITHUB_LINK }}" target="_blank">Github</a>
-                {% endif %}
-                {% if LINKEDIN_LINK %}
-                <a class="webicon linkedin" href="{{ LINKEDIN_LINK }}" target="_blank">Linkedin</a>
-                {% endif %}
-                {% if INSTAGRAM_LINK %}
-                <a class="webicon instagram" href="{{ INSTAGRAM_LINK }}" target="_blank">Instagram</a>
-                {% endif %}
-                {% if SPOTIFY_LINK %}
-                <a class="webicon spotify" href="{{ SPOTIFY_LINK }}" target="_blank">Spotify</a>
-                {% endif %}
-                {% if SOUNDCLOUD_LINK %}
-                <a class="webicon soundcloud" href="{{ SOUNDCLOUD_LINK }}" target="_blank">Soundcloud</a>
-                {% endif %}
-                {% if RSS_LINK %}
-                <a class="webicon rss" href="{{ RSS_LINK }}">RSS</a>
-                {% endif %}
-            </div>
-        </footer>
+        <div>
+          {% if EMAIL %}
+            <a class="webicon mail" href="mailto:{{ EMAIL }}">Contact</a>
+          {% endif %}
+          {% if TWITTER_LINK %}
+            <a class="webicon twitter" href="{{ TWITTER_LINK }}" target="_blank">Twitter</a>
+          {% endif %}
+          {% if GITHUB_LINK %}
+            <a class="webicon github" href="{{ GITHUB_LINK }}" target="_blank">Github</a>
+          {% endif %}
+          {% if LINKEDIN_LINK %}
+            <a class="webicon linkedin" href="{{ LINKEDIN_LINK }}" target="_blank">Linkedin</a>
+          {% endif %}
+          {% if INSTAGRAM_LINK %}
+            <a class="webicon instagram" href="{{ INSTAGRAM_LINK }}" target="_blank">Instagram</a>
+          {% endif %}
+          {% if SPOTIFY_LINK %}
+            <a class="webicon spotify" href="{{ SPOTIFY_LINK }}" target="_blank">Spotify</a>
+          {% endif %}
+          {% if SOUNDCLOUD_LINK %}
+            <a class="webicon soundcloud" href="{{ SOUNDCLOUD_LINK }}" target="_blank">Soundcloud</a>
+          {% endif %}
+          {% if RSS_LINK %}
+            <a class="webicon rss" href="{{ RSS_LINK }}">RSS</a>
+          {% endif %}
+        </div>
+      </footer>
     </section>
 
     <section id="posts">
-        {% block content %}
-        {% endblock %}
+      {% block content %}
+      {% endblock %}
     </section>
 
     {% include 'analytics.html' %}
-</body>
+  </body>
 </html>
